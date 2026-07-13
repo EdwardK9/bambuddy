@@ -86,6 +86,12 @@ class Permission(StrEnum):
     INVENTORY_FORECAST_READ = "inventory:forecast_read"  # View forecast/reorder intelligence panel
     INVENTORY_FORECAST_WRITE = "inventory:forecast_write"  # Modify SKU settings, lead times, shopping list
 
+    # Equipment (nozzles, build plates, hotends, tools, kits)
+    EQUIPMENT_READ = "equipment:read"
+    EQUIPMENT_CREATE = "equipment:create"
+    EQUIPMENT_UPDATE = "equipment:update"
+    EQUIPMENT_DELETE = "equipment:delete"
+
     # Smart Plugs
     SMART_PLUGS_READ = "smart_plugs:read"
     SMART_PLUGS_CREATE = "smart_plugs:create"
@@ -255,6 +261,12 @@ PERMISSION_CATEGORIES = {
         Permission.INVENTORY_FORECAST_READ,
         Permission.INVENTORY_FORECAST_WRITE,
     ],
+    "Equipment": [
+        Permission.EQUIPMENT_READ,
+        Permission.EQUIPMENT_CREATE,
+        Permission.EQUIPMENT_UPDATE,
+        Permission.EQUIPMENT_DELETE,
+    ],
     "Smart Plugs": [
         Permission.SMART_PLUGS_READ,
         Permission.SMART_PLUGS_CREATE,
@@ -420,6 +432,11 @@ DEFAULT_GROUPS = {
             Permission.INVENTORY_VIEW_ASSIGNMENTS.value,
             Permission.INVENTORY_FORECAST_READ.value,
             Permission.INVENTORY_FORECAST_WRITE.value,
+            # Equipment - full access
+            Permission.EQUIPMENT_READ.value,
+            Permission.EQUIPMENT_CREATE.value,
+            Permission.EQUIPMENT_UPDATE.value,
+            Permission.EQUIPMENT_DELETE.value,
             # Smart Plugs - full access
             Permission.SMART_PLUGS_READ.value,
             Permission.SMART_PLUGS_CREATE.value,
@@ -484,6 +501,7 @@ DEFAULT_GROUPS = {
             Permission.INVENTORY_READ.value,
             Permission.INVENTORY_VIEW_ASSIGNMENTS.value,
             Permission.INVENTORY_FORECAST_READ.value,
+            Permission.EQUIPMENT_READ.value,
             Permission.SMART_PLUGS_READ.value,
             Permission.CAMERA_VIEW.value,
             Permission.MAINTENANCE_READ.value,
