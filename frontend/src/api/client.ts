@@ -1387,6 +1387,56 @@ export interface StorageLocation {
   updated_at: string;
 }
 
+// Equipment (nozzles, build plates, hotends, tools, kits)
+export interface Equipment {
+  id: number;
+  category: 'nozzle' | 'build_plate' | 'hotend' | 'tool' | 'kit' | 'other';
+  name: string;
+  brand: string | null;
+  model_no: string | null;
+  size: string | null;
+  barcode: string | null;
+  status: 'active' | 'retired';
+  purchased_at: string | null;
+  price_paid: number | null;
+  quantity: number;
+  hours_used: number;
+  wear_limit_hours: number | null;
+  current_printer_id: number | null;
+  current_extruder: 'left' | 'right' | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface EquipmentCreate {
+  category: Equipment['category'];
+  name: string;
+  brand?: string | null;
+  model_no?: string | null;
+  size?: string | null;
+  barcode?: string | null;
+  status?: Equipment['status'];
+  purchased_at?: string | null;
+  price_paid?: number | null;
+  quantity?: number;
+  wear_limit_hours?: number | null;
+  current_printer_id?: number | null;
+  current_extruder?: Equipment['current_extruder'];
+  notes?: string | null;
+}
+
+export type EquipmentUpdate = Partial<EquipmentCreate>;
+
+export interface EquipmentHistoryEntry {
+  id: number;
+  equipment_id: number;
+  event_type: 'installed' | 'removed' | 'maintenance' | 'hours_added' | 'note' | 'retired';
+  hours_at_event: number;
+  notes: string | null;
+  created_at: string;
+}
+
 export interface ColorCatalogEntry {
   id: number;
   manufacturer: string;
@@ -3143,6 +3193,7 @@ export type Permission =
   | 'filaments:read' | 'filaments:create' | 'filaments:update' | 'filaments:delete'
   | 'inventory:read' | 'inventory:create' | 'inventory:update' | 'inventory:delete' | 'inventory:view_assignments'
   | 'inventory:forecast_read' | 'inventory:forecast_write'
+  | 'equipment:read' | 'equipment:create' | 'equipment:update' | 'equipment:delete'
   | 'smart_plugs:read' | 'smart_plugs:create' | 'smart_plugs:update' | 'smart_plugs:delete' | 'smart_plugs:control'
   | 'camera:view'
   | 'maintenance:read' | 'maintenance:create' | 'maintenance:update' | 'maintenance:delete'
@@ -5399,6 +5450,21 @@ export const api = {
     request<StorageLocation>(`/inventory/locations/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
   deleteLocation: (id: number) =>
     request<{ status: string }>(`/inventory/locations/${id}`, { method: 'DELETE' }),
+  getEquipment: () =>
+    request<Equipment[]>('/equipment'),
+  createEquipment: (data: EquipmentCreate) =>
+    request<Equipment>('/equipment', { method: 'POST', body: JSON.stringify(data) }),
+  updateEquipment: (id: number, data: EquipmentUpdate) =>
+    request<Equipment>(`/equipment/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  deleteEquipment: (id: number) =>
+    request<{ status: string }>(`/equipment/${id}`, { method: 'DELETE' }),
+  getEquipmentHistory: (id: number) =>
+    request<EquipmentHistoryEntry[]>(`/equipment/${id}/history`),
+  addEquipmentHistory: (
+    id: number,
+    data: { event_type: EquipmentHistoryEntry['event_type']; hours_at_event?: number; notes?: string },
+  ) =>
+    request<EquipmentHistoryEntry>(`/equipment/${id}/history`, { method: 'POST', body: JSON.stringify(data) }),
   getColorCatalog: () =>
     request<ColorCatalogEntry[]>('/inventory/colors'),
   getColorNameMap: () =>
